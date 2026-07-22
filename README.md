@@ -31,49 +31,24 @@ $$F'(c_2) = \frac{F(b) - F(a)}{b - a}$$
 | Numerical differentiation | Newton Divided Difference interpolation |
 | Root finding for *c*₂ | Secant Method |
 
-## Project Structure
-
-```
-.
-├── src/
-│   ├── main.m                  # Entry point — run this
-│   ├── F.m                     # Defines the function F(x)
-│   ├── compute_average.m       # Computes the average value via Simpson's rule
-│   ├── find_c_integral.m       # Finds c₁ using Bisection
-│   ├── compute_derivative.m    # Approximates F'(x) via Newton interpolation
-│   ├── find_c_derivative.m     # Finds c₂ using Secant method
-│   └── plot_results.m          # Generates visualization plots
-├── figures/
-│   ├── integral_mean_value.png
-│   └── derivative_mean_value.png
-├── TA/                         # Pre-provided numerical routines
-│   ├── func_func_simpson_1_3.m
-│   ├── func_func_bisection.m
-│   ├── func_func_secant.m
-│   └── func_func_newton_divided_difference.m
-└── README.md
-```
-
 ## Output
 
 Running `main.m` prints the following to the console:
 
-```
-======= Results =======
+```matlab
+=======results=======
 
-Integral Mean Value Theorem
-
-Average value : 1.8755334690
+integral mean value theorem
+average value : 1.8755334690
 c1            : 2.7221142054
 F(c1)         : 1.8755334703
-Error         : 1.32e-09
+error         : 1.32e-09
 
-Derivative Mean Value Theorem
-
-Average slope : 0.1402647126
+derivative mean value theorem
+average slope : 0.1402647126
 c2            : 2.7461770787
 F'(c2)        : 0.1402647126
-Error         : 9.26e-12
+error         : 9.26e-12
 ```
 
 ### Figures
@@ -92,12 +67,40 @@ Error         : 9.26e-12
    git clone https://github.com/MiladGolchinpour/numerical-analysis-group7.git
    ```
 
-2. Open the project in MATLAB or [GNU Octave](https://octave-online.net).
+2. Open the project in MATLAB or [Octave](https://octave-online.net).
 
-4. Run the main.m script
+3. Run the `main.m` script
 
 To regenerate the plots, uncomment the `plot_results` call at the bottom of `main.m`.
 
+## Project Structure
+
+```text
+.
+├── src/
+│   ├── main.m                  # Entry point — run this
+│   ├── F.m                     # Defines the function F(x)
+│   ├── compute_average.m       # Computes the average value via Simpson's rule
+│   ├── find_c_integral.m       # Finds c₁ using Bisection
+│   ├── compute_derivative.m    # Approximates F'(x) via Newton interpolation
+│   ├── find_c_derivative.m     # Finds c₂ using Secant method
+│   └── plot_results.m          # Generates visualization plots
+├── figures/
+│   ├── integral_mean_value.png
+│   └── derivative_mean_value.png
+├── report/
+│   ├── report.pdf
+│   └── report.docx             # May be broken - Made it with Apple Pages not MS Word
+├── TA/                         # Pre-provided numerical routines
+│   ├── func_func_simpson_1_3.m
+│   ├── func_func_bisection.m
+│   ├── func_func_secant.m
+│   └── func_func_newton_divided_difference.m
+└── README.md
+```
+
 ## Acknowledgment
 
-Developed as part of a university Numerical Analysis course. The numerical method implementations in `TA/` were provided by the course instructor.
+Developed as part of a university Numerical Analysis course.
+
+The `TA/` implementations were adapted from [this repository](https://github.com/aforouz/numerical_programming/tree/main/Matlab/calculus). A minor issue in the provided Bisection method (`Nf` → `NvalF`) was corrected before use.
