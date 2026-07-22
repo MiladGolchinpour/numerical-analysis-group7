@@ -16,7 +16,7 @@ function c = find_c_integral(a, b)
     % defining H(x) = F(x) - average value
     H = @(x) F(x) - avg;
 
-    % finding the root of G(x)
+    % finding the root of H(x)
     err = 1e-8;
     Niter = 100;
     [c, ~, ~] = func_func_bisection(H, a, b, err, Niter);
